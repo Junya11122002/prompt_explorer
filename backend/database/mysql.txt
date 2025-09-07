@@ -1,0 +1,84 @@
+Password: sql113@lqs
+
+
+-- Check User table
+SELECT COUNT(*) AS user_count, 'User table' AS 'Table' FROM User
+UNION ALL
+-- Check Tag table
+SELECT COUNT(*) AS tag_count, 'Tag table' FROM Tag
+UNION ALL
+-- Check Item table
+SELECT COUNT(*) AS item_count, 'Item table' FROM Item
+UNION ALL
+-- Check Item_Tag table
+SELECT COUNT(*) AS item_tag_count, 'Item_Tag table' FROM Item_Tag
+UNION ALL
+-- Check Task table
+SELECT COUNT(*) AS task_count, 'Task table' FROM Task
+UNION ALL
+-- Check Prompt table
+SELECT COUNT(*) AS prompt_count, 'Prompt table' FROM Prompt
+UNION ALL
+-- Check Task_Prompt table
+SELECT COUNT(*) AS task_prompt_count, 'Task_Prompt table' FROM Task_Prompt
+UNION ALL
+-- Check Output table
+SELECT COUNT(*) AS output_count, 'Output table' FROM Output
+UNION ALL
+-- Check Rating table
+SELECT COUNT(*) AS rating_count, 'Rating table' FROM Rating;
+
+
+
+-- Check User data
+SELECT UserID, Name, Email, LEFT(Password, 20) AS PasswordSample FROM User LIMIT 5;
+
+-- Check Tag
+SELECT TagID, Tag FROM Tag LIMIT 10;
+
+-- Check Item data
+SELECT ItemID, Name, LEFT(Description, 30) AS DescriptionSample FROM Item LIMIT 5;
+
+
+-- Check Item_Tag relationships
+SELECT 'Item_Tag Relationships Sample:' AS '';
+SELECT it.ItemID, i.Name AS ItemName, t.Tag 
+FROM Item_Tag it
+JOIN Item i ON it.ItemID = i.ItemID
+JOIN Tag t ON it.TagID = t.TagID
+LIMIT 10;
+
+
+-- Check Task data
+SELECT TaskID, UserID, Title, Status, Time FROM Task LIMIT 5;
+
+
+-- Check prompt data
+SELECT PromptID, Content, Type, Category, Time 
+FROM Prompt;
+
+
+-- Check  
+SELECT 'Complementary Prompts Sample:' AS '';
+SELECT PromptID, Content, Type, Category, Time 
+FROM Prompt 
+WHERE Type = 'complementary'
+LIMIT 10;
+
+
+-- Check rating 
+
+SELECT RatingID, UserID, Target, TargetID, Score, Time 
+FROM Rating;
+
+-- Check output
+
+SELECT OutputID, TaskID, LEFT(Content, 50) AS ContentSample, Time 
+FROM Output;
+
+-- Check task prompt
+ 
+SELECT tp.TaskID, t.Title, p.PromptID, LEFT(p.Content, 30) AS PromptContent
+FROM Task_Prompt tp
+JOIN Task t ON tp.TaskID = t.TaskID
+JOIN Prompt p ON tp.PromptID = p.PromptID;

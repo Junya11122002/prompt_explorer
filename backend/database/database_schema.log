@@ -1,0 +1,59 @@
+Script started on Mon May  5 20:49:15 2025
+
+Enter password: 
++------------------------------+
+| Tables_in_prompt_exploration |
++------------------------------+
+| Item                         |
+| Item_Tag                     |
+| Output                       |
+| Prompt                       |
+| Rating                       |
+| Tag                          |
+| Task                         |
+| Task_Prompt                  |
+| User                         |
++------------------------------+
+
+
+Enter password: 
++-------------+-------------+--------------+-------------+------------+
+| TABLE_NAME  | COLUMN_NAME | COLUMN_TYPE  | IS_NULLABLE | COLUMN_KEY |
++-------------+-------------+--------------+-------------+------------+
+| Item        | ItemID      | int          | NO          | PRI        |
+| Item        | Name        | varchar(255) | NO          |            |
+| Item        | Description | text         | YES         |            |
+| Item_Tag    | ItemID      | int          | NO          | PRI        |
+| Item_Tag    | TagID       | int          | NO          | PRI        |
+| Output      | OutputID    | int          | NO          | PRI        |
+| Output      | TaskID      | int          | NO          | MUL        |
+| Output      | Content     | text         | NO          |            |
+| Output      | Time        | timestamp    | YES         |            |
+| Prompt      | PromptID    | int          | NO          | PRI        |
+| Prompt      | Content     | text         | NO          |            |
+| Prompt      | Type        | varchar(50)  | NO          |            |
+| Prompt      | Category    | varchar(50)  | NO          |            |
+| Prompt      | Time        | timestamp    | YES         |            |
+| Rating      | RatingID    | int          | NO          | PRI        |
+| Rating      | UserID      | int          | NO          | MUL        |
+| Rating      | Target      | varchar(50)  | NO          |            |
+| Rating      | TargetID    | int          | NO          |            |
+| Rating      | Score       | int          | NO          |            |
+| Rating      | Time        | timestamp    | YES         |            |
+| Tag         | TagID       | int          | NO          | PRI        |
+| Tag         | Tag         | varchar(50)  | NO          | UNI        |
+| Task        | TaskID      | int          | NO          | PRI        |
+| Task        | UserID      | int          | NO          | MUL        |
+| Task        | Title       | varchar(255) | NO          |            |
+| Task        | Status      | varchar(50)  | NO          |            |
+| Task        | Time        | timestamp    | YES         |            |
+| Task_Prompt | TaskID      | int          | NO          | PRI        |
+| Task_Prompt | PromptID    | int          | NO          | PRI        |
+| User        | UserID      | int          | NO          | PRI        |
+| User        | Name        | varchar(100) | NO          |            |
+| User        | Email       | varchar(100) | NO          | UNI        |
+| User        | Password    | varchar(255) | NO          |            |
++-------------+-------------+--------------+-------------+------------+
+
+
+Script done on Mon May  5 20:51:42 2025
